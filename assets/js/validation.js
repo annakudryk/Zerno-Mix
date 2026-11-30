@@ -188,7 +188,12 @@ function handlePhoneInput(event) {
 
 // Вставляє очищений текст у поточне виділення та нормалізує номер.
 function handlePhonePaste(event) {
-  const pastedText = event.clipboardData.getData("text");
+  const pastedText =
+    (event.clipboardData || window.clipboardData)?.getData("text") ?? "";
+  if (!pastedText) {
+    return;
+  }
+
   const selectionStart = phoneInput.selectionStart;
   const selectionEnd = phoneInput.selectionEnd;
   const value =
