@@ -8,6 +8,9 @@
   const quantityInput = builder.querySelector("#coffee-qty");
   const grindSelect = builder.querySelector("#coffee-grind");
   const aromaCheckbox = builder.querySelector("#addon-aroma");
+  const aromaOptions = builder.querySelector("#aroma-options");
+  const aromaError = builder.querySelector("#aroma-error");
+  const aromaRadios = builder.querySelectorAll('input[name="aroma-flavor"]');
   const giftCheckbox = builder.querySelector("#addon-gift");
   const summary = builder.querySelector("#summary");
   const totalPrice = builder.querySelector("#total-price");
@@ -24,6 +27,10 @@
     !weightSelect ||
     !quantityInput ||
     !grindSelect ||
+    !aromaCheckbox ||
+    !aromaOptions ||
+    !aromaError ||
+    aromaRadios.length === 0 ||
     !summary ||
     !totalPrice ||
     !breakdown ||
@@ -50,6 +57,7 @@
   let lastOrderText = "";
   let baseSummaryText = "";
   let aromaSelected = false;
+  let aromaFlavor = "";
   let giftSelected = false;
 
   function displayCurrency(amount) {
@@ -68,13 +76,16 @@
   }
 
   function updateOrderControl() {
-    const destinationAvailable = hasOrderDestination();
+    const selectedAroma = builder.querySelector(
+      'input[name="aroma-flavor"]:checked',
+    );
+    const aromaIsMissing = aromaCheckbox.checked && !selectedAroma;
     const canOrder =
       calculatedPriceText !== null &&
       orderButton &&
       orderButton.isConnected &&
       summary.isConnected &&
-      destinationAvailable;
+      !aromaIsMissing;
 
     if (orderButton && orderButton.isConnected) {
       orderButton.disabled = !canOrder;
@@ -104,6 +115,47 @@
     quantityInput.setAttribute("aria-invalid", "false");
   }
 
+  function syncAromaOptions() {
+    const isExpanded = aromaCheckbox.checked;
+    const selectedAroma = builder.querySelector(
+      'input[name="aroma-flavor"]:checked',
+    );
+    const isMissing = isExpanded && !selectedAroma;
+
+    aromaCheckbox.setAttribute("aria-expanded", String(isExpanded));
+    aromaCheckbox.setAttribute("aria-invalid", String(isMissing));
+    aromaOptions.setAttribute("aria-hidden", String(!isExpanded));
+
+    if (!isExpanded && aromaOptions.contains(document.activeElement)) {
+      aromaCheckbox.focus();
+    }
+
+    aromaRadios.forEach(function (radio) {
+      radio.disabled = !isExpanded;
+    });
+
+    if (isExpanded) {
+      aromaOptions.style.maxHeight = aromaOptions.scrollHeight + "px";
+      aromaOptions.style.opacity = "1";
+    } else {
+      aromaOptions.style.maxHeight = "0";
+      aromaOptions.style.opacity = "0";
+    }
+
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      aromaOptions.style.transition = "none";
+    }
+
+    aromaError.classList.toggle("hidden", !isMissing);
+    return {
+      selected: isExpanded,
+      flavor: selectedAroma ? selectedAroma.value : "",
+    };
+  }
+
   function appendBreakdownRow(label, amount) {
     const row = document.createElement("p");
     row.className = "flex flex-wrap justify-between gap-2";
@@ -112,6 +164,7 @@
   }
 
   function updateSummary() {
+    const aromaState = syncAromaOptions();
     if (
       !builder.isConnected ||
       !weightSelect.isConnected ||
@@ -181,11 +234,8 @@
 
     const packPrice = mass * selectedMix.pricePerGram;
     const packsTotal = packPrice * quantity;
-    aromaSelected = Boolean(
-      aromaCheckbox &&
-        aromaCheckbox.isConnected &&
-        aromaCheckbox.checked,
-    );
+    aromaSelected = aromaState.selected;
+    aromaFlavor = aromaState.flavor;
     giftSelected = Boolean(
       giftCheckbox && giftCheckbox.isConnected && giftCheckbox.checked,
     );
@@ -212,9 +262,14 @@
 
     clearQuantityError();
     const weightLabel = selectedWeight.textContent.trim();
+    const composition =
+      "Арабіка " +
+      selectedMix.arabica +
+      "% · Робуста " +
+      selectedMix.robusta +
+      "%";
     baseSummaryText = [
-      "Арабіка " + selectedMix.arabica + "%",
-      "Робуста " + selectedMix.robusta + "%",
+      composition,
       weightLabel,
       roastLabel,
       selectedGrind.textContent.trim(),
@@ -224,7 +279,9 @@
       .join(" · ");
     summary.textContent = [
       baseSummaryText,
-      aromaSelected && "Ароматизатор",
+      aromaSelected &&
+        aromaFlavor &&
+        "Ароматизатор: " + aromaFlavor,
       giftSelected && "Подарункове пакування",
     ]
       .filter(Boolean)
@@ -232,11 +289,24 @@
     calculatedPriceText = displayCurrency(roundedTotal);
     totalPrice.textContent = calculatedPriceText;
     breakdown.textContent = "";
+    const compositionRow = document.createElement("p");
+    compositionRow.className = "flex flex-wrap justify-between gap-2";
+    compositionRow.textContent = "Склад міксу — " + composition;
+    breakdown.append(compositionRow);
     appendBreakdownRow(
       "Вартість пачок (" + quantity + " × " + weightLabel + ")",
       packsTotal,
     );
-    appendBreakdownRow("Ароматизатор", aromaTotal);
+    appendBreakdownRow(
+      aromaSelected
+        ? "Ароматизатор: " +
+            aromaFlavor +
+            " (+30 грн × " +
+            quantity +
+            ")"
+        : "Ароматизатор",
+      aromaTotal,
+    );
     appendBreakdownRow("Подарункове пакування", giftTotal);
     updateOrderControl();
   }
@@ -248,7 +318,6 @@
 
     if (
       calculatedPriceText === null ||
-      !hasOrderDestination() ||
       !summary.isConnected
     ) {
       updateOrderControl();
@@ -257,12 +326,20 @@
 
     let orderText = "Хочу замовити мікс: " + baseSummaryText;
     if (aromaSelected) {
-      orderText += ", ароматизатор";
+      orderText += ", ароматизатор: " + aromaFlavor;
     }
     if (giftSelected) {
       orderText += ", пакування";
     }
     orderText += ". Разом " + calculatedPriceText;
+
+    if (!hasOrderDestination()) {
+      window.location.href =
+        "contacts.html?order=" +
+        encodeURIComponent(orderText) +
+        "#feedbackForm";
+      return;
+    }
 
     const existingMessage = orderMessage.value;
     let updatedMessage = existingMessage;
@@ -389,8 +466,18 @@
   weightSelect.addEventListener("change", updateSummary);
   grindSelect.addEventListener("change", updateSummary);
   if (aromaCheckbox) {
-    aromaCheckbox.addEventListener("change", updateSummary);
+    aromaCheckbox.addEventListener("change", function () {
+      if (!aromaCheckbox.checked) {
+        aromaRadios.forEach(function (radio) {
+          radio.checked = false;
+        });
+      }
+      updateSummary();
+    });
   }
+  aromaRadios.forEach(function (radio) {
+    radio.addEventListener("change", updateSummary);
+  });
   if (giftCheckbox) {
     giftCheckbox.addEventListener("change", updateSummary);
   }

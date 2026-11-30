@@ -17,6 +17,11 @@ const successModal = document.getElementById("successModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const submitButton = feedbackForm.querySelector('button[type="submit"]');
 
+const pendingOrder = new URLSearchParams(window.location.search).get("order");
+if (pendingOrder) {
+  messageInput.value = pendingOrder;
+}
+
 const fields = [
   { input: usernameInput, error: nameError, validate: validateName },
   { input: emailInput, error: emailError, validate: validateEmail },

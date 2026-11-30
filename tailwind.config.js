@@ -1,5 +1,6 @@
 module.exports = {
-  content: ["./index.html", "./assets/js/**/*.js"],
+  content: ["./*.html", "./assets/js/**/*.js"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {

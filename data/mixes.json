@@ -1,0 +1,62 @@
+[
+  {
+    "id": "morning-impact",
+    "name": "Ранковий удар",
+    "description": "Насичений мікс з нотами шоколаду та горіхів.",
+    "arabica": 60,
+    "robusta": 40,
+    "weight": 250,
+    "roast": "Середнє обсмаження",
+    "price": 250
+  },
+  {
+    "id": "evening-calm",
+    "name": "Вечірній спокій",
+    "description": "М'який збалансований мікс з нотами карамелі.",
+    "arabica": 80,
+    "robusta": 20,
+    "weight": 250,
+    "roast": "Помірне обсмаження",
+    "price": 260
+  },
+  {
+    "id": "citrus-garden",
+    "name": "Цитрусовий сад",
+    "description": "Світлий мікс зі свіжою кислинкою цитрусових.",
+    "arabica": 100,
+    "robusta": 0,
+    "weight": 250,
+    "roast": "Світле обсмаження",
+    "price": 270
+  },
+  {
+    "id": "forest-berry",
+    "name": "Лісова ягода",
+    "description": "Фруктовий мікс з ягідною солодкістю.",
+    "arabica": 100,
+    "robusta": 0,
+    "weight": 250,
+    "roast": "Світле обсмаження",
+    "price": 280
+  },
+  {
+    "id": "nutty-caramel",
+    "name": "Горіхова карамель",
+    "description": "Солодкий мікс з горіховим післясмаком.",
+    "arabica": 80,
+    "robusta": 20,
+    "weight": 250,
+    "roast": "Середнє обсмаження",
+    "price": 255
+  },
+  {
+    "id": "dark-chocolate",
+    "name": "Темний шоколад",
+    "description": "Глибокий мікс з нотами гіркого шоколаду.",
+    "arabica": 60,
+    "robusta": 40,
+    "weight": 250,
+    "roast": "Темне обсмаження",
+    "price": 265
+  }
+]

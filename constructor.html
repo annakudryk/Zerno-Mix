@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem("zerno-theme");
+        } catch (error) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Створи власний кавовий мікс: налаштуй пропорції арабіки й робусти та розрахуй ціну замовлення."
+    />
+    <link rel="canonical" href="https://zerno-mix.vercel.app/constructor.html" />
+    <meta property="og:title" content="Конструктор кавового міксу — Zerno.Mix" />
+    <meta
+      property="og:description"
+      content="Створи власний кавовий мікс: налаштуй пропорції арабіки й робусти та розрахуй ціну замовлення."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zerno-mix.vercel.app/constructor.html" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:site_name" content="Zerno.Mix" />
+    <meta
+      property="og:image"
+      content="https://zerno-mix.vercel.app/assets/images/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Пакунок кави та розсипані кавові зерна на темно-коричневому тлі"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Конструктор кавового міксу — Zerno.Mix"
+    />
+    <meta
+      name="twitter:description"
+      content="Створи власний кавовий мікс: налаштуй пропорції арабіки й робусти та розрахуй ціну замовлення."
+    />
+    <meta
+      name="twitter:image"
+      content="https://zerno-mix.vercel.app/assets/images/og-image.jpg"
+    />
+    <title>Конструктор кавового міксу — Zerno.Mix</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-[#F5EBDD] text-[#3B2416] transition-colors duration-200 dark:bg-[#2A190E] dark:text-[#F5EBDD]">
+    <a class="skip-link" href="#main-content">Перейти до основного змісту</a>
+    <div class="page-shell">
+      <header class="relative transition-colors duration-200 dark:text-[#F5EBDD]">
+        <div
+          class="flex min-h-[88px] items-center justify-between gap-4 md:gap-6"
+        >
+          <a
+            href="index.html"
+            aria-label="Zerno.Mix — на початок сторінки"
+            class="inline-flex min-h-[44px] shrink-0 items-center rounded-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#3B2416]"
+          >
+            <img
+              src="assets/images/logo.svg"
+              alt="Zerno.Mix"
+              width="142"
+              height="40"
+              class="h-10 w-auto dark:hidden"
+            />
+            <img
+              src="assets/images/logo-light.svg"
+              alt="Zerno.Mix"
+              width="142"
+              height="40"
+              class="dark-logo hidden h-10 w-auto dark:block"
+            />
+          </a>
+
+          <nav aria-label="Головна навігація" class="hidden flex-1 md:block">
+            <ul
+              class="flex items-center justify-center gap-3 text-sm text-[#6B5446] dark:text-[#D5C2AD] lg:gap-6"
+            ><li><a href="index.html" class="inline-flex min-h-[44px] items-center rounded transition-colors duration-200 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#3B2416]">Головна</a></li>
+              <li>
+                <a aria-current="page" href="constructor.html"
+                  class="inline-flex min-h-[44px] items-center rounded transition-colors duration-200 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#3B2416]"
+                  >Конструктор</a
+                >
+              </li>
+              <li>
+                <a
+                  href="catalog.html"
+                  class="inline-flex min-h-[44px] items-center rounded transition-colors duration-200 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#3B2416]"
+                  >Каталог</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contacts.html"
+                  class="inline-flex min-h-[44px] items-center rounded transition-colors duration-200 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#3B2416]"
+                  >Контакти</a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <button
+            type="button"
+            data-theme-toggle
+            aria-label="Увімкнути темну тему"
+            aria-pressed="false"
+            class="hidden min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm font-semibold text-[#3B2416] transition-colors duration-200 hover:bg-[#3B2416]/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#3B2416] dark:border-[#F5EBDD]/25 dark:text-[#F5EBDD] dark:hover:bg-[#F5EBDD]/10 dark:focus-visible:outline-[#F5EBDD] md:inline-flex"
+          >
+            <svg data-theme-icon="moon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+            </svg>
+            <svg data-theme-icon="sun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+            <span class="md:hidden lg:inline" data-theme-label>Темна тема</span>
+          </button>
+
+          <a
+            href="constructor.html"
+            class="hidden min-h-[44px] shrink-0 items-center justify-center rounded-xl bg-[#C8752B] px-3 py-2 text-sm font-semibold whitespace-nowrap text-[#2A190E] transition duration-200 hover:brightness-110 hover:shadow-[0_0_16px_rgba(200,117,43,0.3)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#3B2416] lg:px-4 lg:text-base md:inline-flex"
+          >
+            Створити свій мікс
+          </a>
+
+          <details class="group relative md:hidden">
+            <summary
+              aria-label="Меню навігації"
+              class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl text-[#3B2416] transition-colors duration-200 hover:bg-[#3B2416]/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#3B2416] [&::-webkit-details-marker]:hidden"
+            >
+              <svg
+                class="h-6 w-6 group-open:hidden"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+              <svg
+                class="hidden h-6 w-6 group-open:block"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </summary>
+            <nav
+              aria-label="Мобільна навігація"
+              class="absolute right-0 top-full z-10 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-[20px] border border-[#6B5446]/25 bg-[#F5EBDD] p-4 text-[#3B2416] shadow-[0_4px_16px_rgba(59,36,22,0.12)] transition-colors duration-200 dark:border-[#F5EBDD]/20 dark:bg-[#3B2416] dark:text-[#F5EBDD]"
+            >
+              <ul class="flex flex-col gap-1"><li><a href="index.html" class="flex min-h-[48px] items-center rounded-lg px-3 text-base transition-colors hover:bg-[#3B2416]/10 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#3B2416]">Головна</a></li>
+                <li>
+                  <a aria-current="page" href="constructor.html"
+                    class="flex min-h-[48px] items-center rounded-lg px-3 text-base transition-colors hover:bg-[#3B2416]/10 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#3B2416]"
+                    >Конструктор</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="catalog.html"
+                    class="flex min-h-[48px] items-center rounded-lg px-3 text-base transition-colors hover:bg-[#3B2416]/10 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#3B2416]"
+                    >Каталог</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="contacts.html"
+                    class="flex min-h-[48px] items-center rounded-lg px-3 text-base transition-colors hover:bg-[#3B2416]/10 hover:text-[#8F4F12] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#3B2416]"
+                    >Контакти</a
+                  >
+                </li>
+              </ul>
+              <button
+                type="button"
+                data-theme-toggle
+                aria-label="Увімкнути темну тему"
+                aria-pressed="false"
+                class="mt-3 flex min-h-[48px] w-full items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-base font-semibold transition-colors duration-200 hover:bg-[#3B2416]/10 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#3B2416] dark:border-[#F5EBDD]/25 dark:hover:bg-[#F5EBDD]/10 dark:focus-visible:outline-[#F5EBDD] md:hidden"
+              >
+                <svg data-theme-icon="moon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+                </svg>
+                <svg data-theme-icon="sun" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                </svg>
+                <span class="md:hidden lg:inline" data-theme-label>Темна тема</span>
+              </button>
+              <a href="constructor.html"
+                class="mt-3 flex min-h-[48px] items-center justify-center rounded-xl bg-[#C8752B] px-4 py-3 text-base font-semibold text-[#2A190E] transition duration-200 hover:brightness-110 hover:shadow-[0_0_16px_rgba(200,117,43,0.3)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#3B2416]"
+                >Створити свій мікс</a
+              >
+            </nav>
+          </details>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <section
+          class="content-section mixer-section dark:[&_input]:accent-[#F2B36D]"
+          id="mixer"
+          aria-labelledby="mixer-title"
+        >
+          <div class="mixer-copy">
+            <p class="eyebrow">Твій рецепт</p>
+            <h1 id="mixer-title">Створи свій мікс за 5 хвилин</h1>
+            <p>Налаштуй основу свого рецепта.</p>
+            <div class="mixer-form">
+              <div class="slider-field">
+                <label for="arabica-range">
+                  Арабіка <span id="arabica-percent">70%</span>
+                </label>
+                <input
+                  id="arabica-range"
+                  name="arabica"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value="70"
+                  aria-valuetext="Арабіка 70 відсотків"
+                  class="min-h-[44px] cursor-pointer"
+                />
+                <p id="arabica-price-gram" class="text-sm text-[#6B5446]">
+                  Арабіка: 1,00 грн за 1 грам
+                </p>
+              </div>
+              <div class="slider-field">
+                <label for="robusta-range">
+                  Робуста <span id="robusta-percent">30%</span>
+                </label>
+                <input
+                  id="robusta-range"
+                  name="robusta"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value="30"
+                  aria-valuetext="Робуста 30 відсотків"
+                  class="min-h-[44px] cursor-pointer"
+                />
+                <p id="robusta-price-gram" class="text-sm text-[#6B5446]">
+                  Робуста: 0,60 грн за 1 грам
+                </p>
+              </div>
+              <fieldset class="flex min-w-0 flex-wrap gap-3 border-0 p-0">
+                <legend class="field-title mb-2">Маса пачки</legend>
+                <label
+                  class="flavor-tag min-h-[44px] !rounded-full cursor-pointer"
+                >
+                  <input
+                    type="radio"
+                    name="mix-mass"
+                    value="250"
+                    checked
+                    class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                  />
+                  250 грам
+                </label>
+                <label
+                  class="flavor-tag min-h-[44px] !rounded-full cursor-pointer"
+                >
+                  <input
+                    type="radio"
+                    name="mix-mass"
+                    value="500"
+                    class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                  />
+                  500 грам
+                </label>
+                <label
+                  class="flavor-tag min-h-[44px] !rounded-full cursor-pointer"
+                >
+                  <input
+                    type="radio"
+                    name="mix-mass"
+                    value="1000"
+                    class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                  />
+                  1000 грам
+                </label>
+              </fieldset>
+              <button
+                type="button"
+                id="mix-order"
+                class="button disabled:cursor-not-allowed disabled:opacity-50"
+                aria-disabled="true"
+                disabled
+              >
+                Перейти до оформлення
+              </button>
+            </div>
+          </div>
+          <div class="mixer-image-wrap">
+            <img
+              class="mixer-image"
+              loading="lazy"
+              src="assets/images/hero_bg.webp"
+              alt="Кавові зерна для створення власного міксу"
+              width="1820"
+              height="1024"
+            />
+          </div>
+        </section>
+
+        <section
+          class="content-section dark:[&_input]:accent-[#F2B36D]"
+          id="mix-builder"
+          aria-labelledby="mix-builder-title"
+        >
+          <header class="section-heading">
+            <p class="eyebrow">Твій смак — твої правила</p>
+            <h2 id="mix-builder-title">Оформлення замовлення</h2>
+          </header>
+
+          <div
+            class="grid min-w-0 grid-cols-1 items-start gap-6 md:grid-cols-2"
+          >
+            <div
+              class="grid min-w-0 gap-5 rounded-[20px] border border-[#6B5446]/25 bg-white p-5 shadow-lg sm:p-6 transition-colors duration-200 dark:border-[#F5EBDD]/20 dark:bg-[#3B2416]"
+            >
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div class="grid gap-2">
+                  <label
+                    for="coffee-weight"
+                    class="flex min-h-[44px] items-center text-sm font-semibold text-[#3B2416]"
+                    >Маса пачки</label
+                  >
+                  <select
+                    id="coffee-weight"
+                    name="coffee-weight"
+                    class="min-h-[44px] w-full min-w-0 rounded-xl border border-[#6B5446] bg-white px-3 py-2 text-[#3B2416] transition duration-200 hover:border-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12] dark:border-[#D5C2AD] dark:bg-[#3B2416] dark:text-[#F5EBDD]"
+                  >
+                    <option value="250">250 грам</option>
+                    <option value="500">500 грам</option>
+                    <option value="1000">1000 грам</option>
+                  </select>
+                </div>
+
+                <div class="grid gap-2">
+                  <label
+                    for="coffee-qty"
+                    class="flex min-h-[44px] items-center text-sm font-semibold text-[#3B2416]"
+                    >Кількість пачок</label
+                  >
+                  <input
+                    type="number"
+                    id="coffee-qty"
+                    name="coffee-qty"
+                    min="1"
+                    max="20"
+                    value="1"
+                    required
+                    inputmode="numeric"
+                    aria-describedby="error-qty"
+                    class="min-h-[44px] w-full min-w-0 rounded-xl border border-[#6B5446] bg-white px-3 py-2 text-[#3B2416] transition duration-200 hover:border-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12] dark:border-[#D5C2AD] dark:bg-[#3B2416] dark:text-[#F5EBDD]"
+                  />
+                  <p
+                    id="error-qty"
+                    class="hidden text-sm text-[#B3261E]"
+                    aria-live="polite"
+                  ></p>
+                </div>
+              </div>
+
+              <fieldset class="grid gap-2">
+                <legend
+                  class="flex min-h-[44px] items-center text-sm font-semibold text-[#3B2416]"
+                >
+                  Ступінь обсмаження
+                </legend>
+                <div class="grid gap-2 sm:grid-cols-3">
+                  <label
+                    for="roast-light"
+                    class="flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                  >
+                    <input
+                      type="radio"
+                      id="roast-light"
+                      name="roast"
+                      value="light"
+                      class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                    />
+                    Світле
+                  </label>
+                  <label
+                    for="roast-medium"
+                    class="flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                  >
+                    <input
+                      type="radio"
+                      id="roast-medium"
+                      name="roast"
+                      value="medium"
+                      checked
+                      class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                    />
+                    Середнє
+                  </label>
+                  <label
+                    for="roast-dark"
+                    class="flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                  >
+                    <input
+                      type="radio"
+                      id="roast-dark"
+                      name="roast"
+                      value="dark"
+                      class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                    />
+                    Темне
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="grid gap-2">
+                <label
+                  for="coffee-grind"
+                  class="flex min-h-[44px] items-center text-sm font-semibold text-[#3B2416]"
+                  >Помел</label
+                >
+                <select
+                  id="coffee-grind"
+                  name="coffee-grind"
+                  class="min-h-[44px] w-full min-w-0 rounded-xl border border-[#6B5446] bg-white px-3 py-2 text-[#3B2416] transition duration-200 hover:border-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12] dark:border-[#D5C2AD] dark:bg-[#3B2416] dark:text-[#F5EBDD]"
+                >
+                  <option value="beans">Зерна</option>
+                  <option value="filter">Фільтр</option>
+                  <option value="espresso">Еспресо</option>
+                  <option value="turka">Турка</option>
+                </select>
+              </div>
+
+              <fieldset class="grid gap-2">
+                <legend
+                  class="flex min-h-[44px] items-center text-sm font-semibold text-[#3B2416]"
+                >
+                  Додатки
+                </legend>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <label
+                    for="addon-aroma"
+                    class="flex min-h-[44px] min-w-0 items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                  >
+                    <input
+                      type="checkbox"
+                      id="addon-aroma"
+                      name="addon-aroma"
+                      aria-expanded="false"
+                      aria-controls="aroma-options"
+                      aria-describedby="aroma-error"
+                      aria-invalid="false"
+                      class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                    />
+                    <span>Ароматизатор, +30 грн за пачку</span>
+                  </label>
+                  <div
+                    id="aroma-options"
+                    class="transition-colors duration-200 dark:text-[#F5EBDD]"
+                    class="transition-colors duration-200 dark:text-[#F5EBDD]"
+                    aria-hidden="true"
+                    style="max-height: 0; opacity: 0; overflow: hidden; transition: max-height 300ms ease, opacity 300ms ease;"
+                  >
+                    <fieldset
+                      class="grid gap-2 border-0 p-0"
+                      aria-describedby="aroma-error"
+                    >
+                      <legend class="text-sm font-semibold text-[#3B2416]">
+                        Оберіть аромат
+                      </legend>
+                      <label
+                        class="flex min-h-[44px] min-w-0 items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                      >
+                        <input
+                          type="radio"
+                          name="aroma-flavor"
+                          value="Ваніль"
+                          disabled
+                          class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                        />
+                        Ваніль
+                      </label>
+                      <label
+                        class="flex min-h-[44px] min-w-0 items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                      >
+                        <input
+                          type="radio"
+                          name="aroma-flavor"
+                          value="Карамель"
+                          disabled
+                          class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                        />
+                        Карамель
+                      </label>
+                      <label
+                        class="flex min-h-[44px] min-w-0 items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                      >
+                        <input
+                          type="radio"
+                          name="aroma-flavor"
+                          value="Лісовий горіх"
+                          disabled
+                          class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                        />
+                        Лісовий горіх
+                      </label>
+                      <label
+                        class="flex min-h-[44px] min-w-0 items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                      >
+                        <input
+                          type="radio"
+                          name="aroma-flavor"
+                          value="Шоколад"
+                          disabled
+                          class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                        />
+                        Шоколад
+                      </label>
+                      <label
+                        class="flex min-h-[44px] min-w-0 items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                      >
+                        <input
+                          type="radio"
+                          name="aroma-flavor"
+                          value="Кориця"
+                          disabled
+                          class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                        />
+                        Кориця
+                      </label>
+                      <p
+                        id="aroma-error"
+                        class="hidden text-sm text-[#B3261E]"
+                        role="alert"
+                      >
+                        Оберіть аромат
+                      </p>
+                    </fieldset>
+                  </div>
+                  <label
+                    for="addon-gift"
+                    class="flex min-h-[44px] min-w-0 items-center gap-3 rounded-xl border border-[#6B5446]/25 px-3 py-2 text-sm text-[#3B2416] transition hover:border-[#8F4F12]"
+                  >
+                    <input
+                      type="checkbox"
+                      id="addon-gift"
+                      name="addon-gift"
+                      class="size-5 shrink-0 accent-[#8F4F12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F4F12]"
+                    />
+                    <span>Подарункове пакування, +50 грн за замовлення</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <aside
+              class="grid min-w-0 content-start gap-5 rounded-[20px] border border-[#6B5446]/25 bg-[#F7F1E8] p-5 shadow-lg transition-colors duration-200 dark:border-[#F5EBDD]/20 dark:bg-[#3B2416] sm:p-6"
+              aria-label="Результат розрахунку"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <p
+                id="summary"
+                class="break-words border-b border-[#6B5446]/25 pb-4 text-base font-semibold text-[#3B2416]"
+              >
+                Підсумок замовлення
+              </p>
+              <p
+                id="total-price"
+                class="break-words text-4xl font-semibold text-[#8F4F12] sm:text-5xl"
+              >
+                —
+              </p>
+              <div>
+                <h3 class="mb-3 text-sm font-semibold text-[#3B2416]">
+                  Розбивка вартості
+                </h3>
+                <div
+                  id="breakdown"
+                  class="grid gap-2 text-sm text-[#6B5446]"
+                ></div>
+              </div>
+              <button
+                type="button"
+                id="order-mix"
+                class="button min-h-[44px] disabled:cursor-not-allowed disabled:opacity-50"
+                aria-disabled="true"
+                disabled
+              >
+                Замовити цей мікс
+              </button>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer transition-colors duration-200 dark:bg-[#2A190E] dark:text-[#F5EBDD]">
+        <div class="footer-brand-column">
+          <a
+            href="index.html"
+            aria-label="Zerno.Mix — на початок сторінки"
+            class="brand rounded-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#F5EBDD]"
+          >
+            <img
+              src="assets/images/logo.svg"
+              alt="Zerno.Mix"
+              width="142"
+              height="40"
+              loading="lazy"
+              class="dark:hidden"
+            />
+            <img
+              src="assets/images/logo-light.svg"
+              alt="Zerno.Mix"
+              width="142"
+              height="40"
+              loading="lazy"
+              class="dark-logo hidden dark:block"
+            />
+          </a>
+          <p>Кава, створена за твоїм рецептом.</p>
+        </div>
+
+        <nav class="footer-column" aria-label="Навігація у підвалі">
+          <h2>Навігація</h2>
+          <a href="index.html">Головна</a>
+          <a href="constructor.html">Конструктор</a>
+          <a href="catalog.html">Каталог</a>
+          <a href="contacts.html">Контакти</a>
+        </nav>
+
+        <nav class="footer-column" aria-label="Підтримка">
+          <h2>Підтримка</h2>
+          <a href="contacts.html#contact">Поставити запитання</a>
+          <a href="contacts.html#contact">Запитати про доставку</a>
+        </nav>
+
+        <div class="footer-column">
+          <h2>Контакти</h2>
+          <a href="contacts.html#contact">Написати нам</a>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; Zerno.Mix</p>
+        </div>
+      </footer>
+    </div>
+    <script src="assets/js/widget.js" defer></script>
+    <script src="assets/js/mix.js" defer></script>
+    <script src="assets/js/theme.js" defer></script>
+    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
