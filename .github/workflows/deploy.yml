@@ -5,7 +5,30 @@ on:
     branches: [main]
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Tailwind CSS
+        run: npm run build:css
+
+      # void-style is disabled because XHTML-style slashes are valid HTML5 void-element syntax used throughout these pages.
+      # no-inline-style is disabled because the aroma panel's inline dimensions are updated by JavaScript for its height animation.
+      - name: Validate HTML and local links
+        run: npm test
+
   deploy:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
